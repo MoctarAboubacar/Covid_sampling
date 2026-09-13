@@ -7,7 +7,7 @@ require(xlsx)
 require(openxlsx)
 
 # data
-df <- read.csv("C:/Users/moctar.aboubacar/World Food Programme/SO5- Evidence Policy & Innovation - COVID-19 response/mVAM/Study design/Phone numbers first digits.csv")
+df <- read.csv(here::here("data", "Phone numbers first digits.csv"))
 
 df$number <- as.character(df$number)
 df$zone_num <- as.factor(df$zone_num)
@@ -39,7 +39,7 @@ numbers <- all_num(df, vec)
 
 
 # sample according to design
-key <- read.csv("C:/Users/moctar.aboubacar/World Food Programme/SO5- Evidence Policy & Innovation - COVID-19 response/mVAM/Study design/sample size by type.csv")
+key <- read.csv(here::here("data", "sample size by type.csv"))
 
 zone_sims <- function(zone = "Bagmati"){
 
@@ -82,4 +82,4 @@ Map(function(matList, nameofsheet){
 }, matList, names(matList))
 
 # 3 save workbook to excel file 
-saveWorkbook(numbers, file = "C:/Users/moctar.aboubacar/World Food Programme/SO5- Evidence Policy & Innovation - COVID-19 response/mVAM/Study design/numbers.xlsx", overwrite = TRUE)
+saveWorkbook(numbers, file = here::here("output", "numbers.xlsx"), overwrite = TRUE)

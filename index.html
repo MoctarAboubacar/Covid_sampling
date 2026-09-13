@@ -1601,7 +1601,7 @@ div.tocify {
 <h1><span class="header-section-number">1</span> Data</h1>
 <p>We have two datasets here: a list of phone numbers’ first five digits (phone numbers in Nepal normally have 10), the zone each set of digits corresponds to, whether the digits are pre- or post-paid, and which telecom provider they belong to.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb1-1" title="1"><span class="co"># data</span></a>
-<a class="sourceLine" id="cb1-2" title="2">df &lt;-<span class="st"> </span><span class="kw">read.csv</span>(<span class="st">&quot;C:/Users/moctar.aboubacar/World Food Programme/SO5- Evidence Policy &amp; Innovation - COVID-19 response/mVAM/Study design/Phone numbers first digits.csv&quot;</span>)</a>
+<a class="sourceLine" id="cb1-2" title="2">df &lt;-<span class="st"> </span><span class="kw">read.csv</span>(<span class="st">&quot;data/Phone numbers first digits.csv&quot;</span>)</a>
 <a class="sourceLine" id="cb1-3" title="3">df<span class="op">$</span>number &lt;-<span class="st"> </span><span class="kw">as.character</span>(df<span class="op">$</span>number)</a>
 <a class="sourceLine" id="cb1-4" title="4">df<span class="op">$</span>zone_num &lt;-<span class="st"> </span><span class="kw">as.factor</span>(df<span class="op">$</span>zone_num)</a>
 <a class="sourceLine" id="cb1-5" title="5"><span class="kw">head</span>(df) <span class="op">%&gt;%</span><span class="st"> </span></a>
@@ -1976,7 +1976,7 @@ pre
 <div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb4-1" title="1"><span class="co"># 263 numbers are needed from Bagmati-NCell-prepaid phones</span></a></code></pre></div>
 <p>I use this dataset as a reference for which sample to take. I first define a matrix along dimensions specific to a particular zone, then generate random samples of the right size making reference to the ‘key’ dataset, for each combination of phone number types. These random samples are then randomly mixed and combined randomly into a vector in the matrix. I do this 10 times for each zone, and then iterate over all the 14 zones in the dataset, sampling from the frame created above.</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><a class="sourceLine" id="cb5-1" title="1"><span class="co"># sample according to design</span></a>
-<a class="sourceLine" id="cb5-2" title="2">key &lt;-<span class="st"> </span><span class="kw">read.csv</span>(<span class="st">&quot;C:/Users/moctar.aboubacar/World Food Programme/SO5- Evidence Policy &amp; Innovation - COVID-19 response/mVAM/Study design/sample size by type.csv&quot;</span>)</a>
+<a class="sourceLine" id="cb5-2" title="2">key &lt;-<span class="st"> </span><span class="kw">read.csv</span>(<span class="st">&quot;data/sample size by type.csv&quot;</span>)</a>
 <a class="sourceLine" id="cb5-3" title="3"></a>
 <a class="sourceLine" id="cb5-4" title="4"><span class="kw">set.seed</span>(<span class="dv">42</span>)</a>
 <a class="sourceLine" id="cb5-5" title="5">zone_sims &lt;-<span class="st"> </span><span class="cf">function</span>(<span class="dt">zone =</span> <span class="st">&quot;Bagmati&quot;</span>){</a>
@@ -2013,7 +2013,7 @@ pre
 <a class="sourceLine" id="cb6-9" title="9">matList, <span class="kw">names</span>(matList))</a>
 <a class="sourceLine" id="cb6-10" title="10"></a>
 <a class="sourceLine" id="cb6-11" title="11"><span class="co"># 3 save workbook to excel file </span></a>
-<a class="sourceLine" id="cb6-12" title="12"><span class="kw">saveWorkbook</span>(numbers, <span class="dt">file =</span> <span class="st">&quot;C:/Users/moctar.aboubacar/World Food Programme/SO5- Evidence Policy &amp; Innovation - COVID-19 response/mVAM/Study design/numbers.xlsx&quot;</span>, <span class="dt">overwrite =</span> <span class="ot">TRUE</span>)</a></code></pre></div>
+<a class="sourceLine" id="cb6-12" title="12"><span class="kw">saveWorkbook</span>(numbers, <span class="dt">file =</span> <span class="st">&quot;output/numbers.xlsx&quot;</span>, <span class="dt">overwrite =</span> <span class="ot">TRUE</span>)</a></code></pre></div>
 </div>
 <div id="considerations" class="section level1">
 <h1><span class="header-section-number">5</span> Considerations</h1>
