@@ -1,4 +1,4 @@
-# Random Digit Dial Sampling Design — Nepal Remote Surveys
+# Probability Sampling for Phone Interviews in COVID-19 Times
 
 The sampling design behind WFP Nepal's remote household surveys during the COVID-19 period, when in-person enumeration was not possible.
 
